@@ -1,0 +1,105 @@
+<%- include('./shared/header.ejs') %>
+
+<nav class="navbar navbar-expand-lg" style="background-color: #FDEBD0;">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo03" aria-controls="navbarTogglerDemo03" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <a class="navbar-brand nav_brand ps-5" href="/task/tasksEjsShow">To Do</a>
+    <div class="collapse navbar-collapse" id="navbarTogglerDemo03">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 pe-5">
+        <li class="nav-item">
+          <a class="nav-link active fw-semibold" aria-current="page" href="/task/tasksEjsShow">Tasks</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" href="/user/profileEjsShow">Profile</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<% if (taskCreated) { %>
+<div class="alert alert-info auto-dismiss" role="alert">
+  Task Created Successfully!
+</div>
+<% } %>
+
+<% if (taskCompleted) { %>
+<div class="alert alert-success auto-dismiss" role="alert">
+  Task Completed Successfully!
+</div>
+<% } %>
+
+<% if (taskDeleted) { %>
+<div class="alert alert-danger auto-dismiss" role="alert">
+  Task Delted Successfully!
+</div>
+<% } %>
+
+
+<div class="container task_form_cont bg-white p-5 rounded-3 w-50">
+
+    <h1 class="text-center fw-semibold mb-4">Add Task</h1>
+
+    <form method="POST" action="/task/addTask">
+        <div class="mb-3">
+            <input
+                type="text"
+                name="title"
+                value="<%= oldData?.title %>"
+                class="form-control"
+                placeholder="Enter Task Title"
+                required
+            />
+
+            <% if (validationErrors.includes('title')) { %>
+             <p class="mt-2 text-danger">Enter Valid Title, Title Length Must Be At Least 5</p>
+            <% } %>
+
+            <% if (taskExistError) { %>
+             <p class="mt-2 text-danger"><%= taskExistError %></p>
+            <% } %>
+
+        </div>
+
+        <div class="d-flex justify-content-center">
+            <button type="submit" class="btn btn-warning text-white fw-bold">
+                Add Task
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="container all_tasks_cont bg-white p-5 rounded-3 w-50">
+
+  <% if (!userTasks.length) { %>
+  <p class="text-center fw-bold notasks">No Tasks Yet</p>
+  <% } %>
+
+  <% userTasks.forEach(task => { %>
+   <div class="task_item <%= task.isCompleted? 'taskCompleted' : 'taskIncompleted' %> d-flex flex-row align-items-center justify-content-between">
+    <h2 class="fw-semibold text-capitalize"><%= task.title %></h2>
+    <div class="task_btns d-flex flex-row">
+
+  <% if (task.isCompleted) { %>
+    <h2 style="color: #8AA624;">Done!</h1>
+  <% } else { %>
+    <a title="Done" href=/task/completeTask/<%= task._id %>><i class="bi bi-check-circle-fill"></i></a>
+    <a title="Edit" href=/task/editTaskEjsShow?taskID=<%= task._id %>><i class="bi bi-pencil-square"></i></a>
+    <a title="Delete" href="/task/deleteTask/<%= task._id %>"><i class="bi bi-trash-fill"></i></a>
+    <% } %>
+    </div>
+    
+    <% if (task.isCompleted) { %>
+    <a class="dlt_btn" title="Delete" href="/task/deleteTask/<%= task._id %>"><i class="bi bi-trash-fill"></i></a>
+    <% } %>
+
+   </div>
+  <% }) %>
+
+</div>
+
+
+
+<%- include('./shared/footer.ejs') %>

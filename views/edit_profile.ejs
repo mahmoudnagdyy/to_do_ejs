@@ -1,0 +1,112 @@
+<%- include('./shared/header.ejs') %>
+
+<div class="container bg-white mt-5 p-5 rounded-3 w-50 position-relative">
+    <a class="back_btn" href="/user/profileEjsShow">
+        <i class="bi bi-x-circle"></i>
+    </a>
+
+    <h1 class="text-center fw-bold fs-3 mb-5 mt-2">Edit Profile</h1>
+
+    <form method="POST" action="/user/editProfile">
+        <div class="w-100 d-flex gap-3">
+            <div class="mb-3 w-50">
+                <label for="fname" class="form-label">First Name</label>
+                <input
+                    type="text"
+                    name="firstname"
+                    class="form-control"
+                    value="<%= oldData?.firstname || user?.firstname || '' %>"
+                    id="fname"
+                    placeholder="Enter Your Firstname"
+                />
+
+                <% if (validationErrors.includes('firstname')) { %>
+                <p class="text-danger">Please Enter Valid Firstname</p>
+                <% } %>
+            </div>
+
+            <div class="mb-3 w-50">
+                <label for="lname" class="form-label">Last Name</label>
+                <input
+                    type="text"
+                    value="<%= oldData?.lastname || user?.lastname || '' %>"
+                    name="lastname"
+                    class="form-control"
+                    id="lname"
+                    placeholder="Enter Your Lastname"
+                />
+
+                <% if (validationErrors.includes('lastname')) { %>
+                <p class="text-danger">Please Enter Valid Lastname</p>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+                type="password"
+                name="password"
+                class="form-control"
+                id="password"
+                placeholder="Enter Your Password"
+            />
+
+            <% if (samePasswordError) { %>
+            <p class="text-danger"><%= samePasswordError %></p>
+            <% } %>
+
+            <% if (validationErrors.includes('password')) { %>
+            <p class="text-danger">Please Enter Valid Password, Password Length Must Be At Least 8</p>
+            <% } %>
+        </div>
+
+        <div class="mb-3">
+            <label for="confirmPassword" class="form-label">
+                Confirm Password
+            </label>
+            <input
+                type="password"
+                name="confirmPassword"
+                class="form-control"
+                id="confirmPassword"
+                placeholder="Confirm Your Password"
+            />
+
+            <% if (confirmPasswordError) { %>
+             <p class="text-danger mt-2"><%= confirmPasswordError %></p>
+            <% } %>
+
+            <% if (validationErrors.includes('confirmPassword')) { %>
+            <p class="text-danger mt-2">confirmPassword Must Be The Same As Password</p>
+            <% } %>
+        </div>
+
+        <label class="form-label">Gender</label>
+        <div class="w-100 d-flex gap-3 mb-3">
+            <div class="form-check">
+                <input class="form-check-input custom-radio" type="radio"
+                name="gender" id="male" <%= user.gender == 'male'? 'checked' :
+                '' %> value="male" />
+                <label class="form-check-label" for="male">Male</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input custom-radio" type="radio"
+                name="gender" id="female" value="female" <%= user.gender ==
+                'female'? 'checked' : '' %> />
+                <label class="form-check-label" for="female">Female</label>
+            </div>
+        </div>
+
+        <% if (sameDataError) { %>
+        <p class="text-danger my-2"><%= sameDataError %></p>
+        <% } %>
+
+        <button type="submit" class="btn btn-warning text-white fw-bold">
+            Save
+        </button>
+    </form>
+</div>
+
+<%- include('./shared/footer.ejs') %>

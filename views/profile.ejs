@@ -1,0 +1,62 @@
+<%- include('./shared/header.ejs') %>
+
+<nav class="navbar navbar-expand-lg" style="background-color: #FDEBD0;">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo03" aria-controls="navbarTogglerDemo03" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <a class="navbar-brand nav_brand ps-5" href="/task/tasksEjsShow">To Do</a>
+    <div class="collapse navbar-collapse" id="navbarTogglerDemo03">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 pe-5">
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" aria-current="page" href="/task/tasksEjsShow">Tasks</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active fw-semibold" href="/user/profileEjsShow">Profile</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<% if (profileEdited) { %>
+  <div class="alert alert-info auto-dismiss" role="alert">
+    <%= profileEdited %>
+  </div>
+<% } %>
+
+<div class="container d-flex flex-row justify-content-between profile_cont bg-white p-5 rounded-3 w-50 position-relative">
+    <a title="Logout" class="logout_btn" href="/auth/logout"><i class="bi bi-box-arrow-right"></i></a>
+    
+    <div class="d-flex flex-column justify-content-center align-items-center w-50 position-relative">
+        <img src="<%= user.profilePicture.secure_url? user.profilePicture.secure_url : 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png' %>" alt="Profile Picture" width="100%" height="100%">
+        <form action="/user/profilePicture" method="post" enctype="multipart/form-data" class="w-100">
+            <input type="file" name="image" id="image" hidden>
+            <label class="upload_imgBtn" for="image"><i class="bi bi-camera-fill"></i></label>
+            <button class="w-100 mt-3 text-white upload_btn" type="submit"><i class="bi bi-upload fw-bold"></i></button>
+        </form>
+
+        <% if (imageExtensionError) { %>
+         <p class="text-danger mt-2"><%= imageExtensionError %></p>
+        <% } %>
+
+        <% if (imageRequiredError) { %>
+         <p class="text-danger mt-2"><%= imageRequiredError %></p>
+        <% } %>
+    </div>
+
+    <div class="d-flex flex-column  align-items-start w-50 userInfo_cont">
+        <h3>Name</h3>
+        <p><%= user.firstname %> <%= user.lastname %></p>
+        <h3>Email</h3>
+        <p><%= user.email %></p>
+        <h3>Gender</h3>
+        <p><%= user.gender %></p>
+        <h3>role</h3>
+        <p><%= user.role %></p>
+        <a href="/user/editProfileEjsShow" class="mt-3 w-100 fw-bold edit_profile">Edit Profile</a>
+    </div>
+
+</div>
+
+<%- include('./shared/footer.ejs') %>

@@ -1,0 +1,231 @@
+body {
+    background-color: #ffbc4c;
+    font-family: "TASA Explorer", sans-serif;
+}
+
+.custom-radio {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+}
+
+.custom-radio:checked {
+    background-color: #ffbc4c;
+    border-color: #ffbc4c;
+}
+
+input[type="radio"]:focus {
+    outline: none; /* remove solid outline */
+    box-shadow: 0 0 2px 4px #ffd58c; /* smooth glow */
+    border-radius: 50%; /* keep it circular */
+}
+
+.btn {
+    background-color: #fea405;
+}
+
+.todo_logo {
+    width: 60px;
+    margin: 13px 0 0 20px;
+}
+
+.logo_text {
+    font-family: "Lobster Two", sans-serif;
+    margin-top: 20px;
+}
+
+.mail_icon {
+    width: 120px;
+    margin-top: 130px !important;
+}
+
+.login_link {
+    position: absolute;
+    top: 20px;
+    right: 50px;
+}
+
+.login_link a {
+    text-decoration: none;
+    color: #fea405;
+    font-weight: bold;
+}
+
+.nav_brand {
+    font-family: "Lobster Two", sans-serif;
+    font-size: 25px;
+}
+
+.task_form_cont {
+    margin-top: 70px;
+}
+
+.all_tasks_cont {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.notasks {
+    font-size: 30px;
+    color: #a4a4a4;
+}
+
+.task_item {
+    padding: 20px;
+    margin: 30px 0;
+    border: 2px solid;
+    border-radius: 16px;
+}
+
+.taskIncompleted {
+    border-color: #ffbc4c;
+}
+
+.taskCompleted {
+    border-color: #8aa624;
+}
+
+.task_btns a {
+    text-decoration: none;
+    color: #bb3e00;
+    font-size: 22px;
+    margin: 0 4px;
+    transition-duration: 0.3s;
+}
+
+.task_btns a:first-child:hover {
+    color: #8aa624;
+}
+
+.dlt_btn {
+    text-decoration: none;
+    color: #bb3e00;
+    font-size: 22px;
+    margin: 0 4px;
+    transition-duration: 0.3s;
+}
+
+.alert {
+    position: fixed;
+    top: 103px;
+    left: 26px;
+}
+
+.auto-dismiss {
+    animation: fadeOut 0.5s ease-in forwards;
+    animation-delay: 1s; /* wait before fading */
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.task_btns form button {
+    text-decoration: none;
+    color: #bb3e00;
+    font-size: 22px;
+    margin: 0 4px;
+}
+
+.task_btns form button:hover {
+    color: #bb3e00;
+}
+
+.profile_cont {
+    margin-top: 80px;
+}
+
+.profile_cont img {
+    border-radius: 10px;
+}
+
+.upload_imgBtn {
+    font-size: 25px;
+    position: absolute;
+    top: 7px;
+    left: 15px;
+    cursor: pointer;
+}
+
+.userInfo_cont {
+    text-transform: capitalize;
+    margin-left: 20px;
+}
+
+.userInfo_cont p,
+h3 {
+    margin: 0;
+}
+
+.userInfo_cont h3 {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.userInfo_cont p {
+    margin-bottom: 35px;
+}
+
+.edit_profile {
+    border: 2px solid #f9cb99;
+    text-decoration: none;
+    color: black;
+    padding: 5px 10px;
+    text-align: center;
+    border-radius: 5px;
+    transition-duration: 0.3s;
+}
+
+.edit_profile:hover {
+    border-color: #bb6653;
+    background-color: #bb6653;
+    color: white;
+}
+
+.logout_btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 25px;
+    color: red;
+}
+
+.back_btn {
+    position: absolute;
+    top: 8px;
+    right: 16px;
+    font-size: 26px;
+    color: red;
+}
+
+.upload_btn {
+    border: 2px solid #f9cb99;
+    text-decoration: none;
+    color: black;
+    padding: 5px 10px;
+    text-align: center;
+    border-radius: 5px;
+    transition-duration: 0.3s;
+    background-color: transparent;
+}
+
+.upload_btn:hover {
+    border-color: #bb6653;
+    background-color: #bb6653;
+}
+
+.upload_btn:hover i {
+    color: white;
+    font-weight: bolder;
+}
+
+.upload_btn i{
+    color: black;
+}
